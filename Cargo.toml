@@ -1,0 +1,32 @@
+[package]
+name = "weavatrix-seo-cli"
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Sergii Ziborov <sergii.ziborov@gmail.com>"]
+license = "MIT"
+homepage = "https://weavatrix.com"
+repository = "https://github.com/Weavatrix/weavatrix-seo-cli"
+readme = "README.md"
+description = "weavatrix-seo command-line surface"
+publish = false
+keywords = ["weavatrix", "seo"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "weavatrix-seo"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+weavatrix-seo = { git = "https://github.com/Weavatrix/weavatrix-seo" }
+weavatrix-seo-mcp = { git = "https://github.com/Weavatrix/weavatrix-seo-mcp" }
+blazingly-json = "0.1.0"
+serde = { version = "1.0", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
