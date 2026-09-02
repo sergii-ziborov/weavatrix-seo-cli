@@ -3,27 +3,35 @@
 [![crates.io](https://img.shields.io/crates/v/weavatrix-seo-cli.svg)](https://crates.io/crates/weavatrix-seo-cli)
 [![npm](https://img.shields.io/npm/v/weavatrix-seo.svg)](https://www.npmjs.com/package/weavatrix-seo)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![MSRV](https://img.shields.io/badge/MSRV-1.88-blue.svg)](Cargo.toml)
 
-Command-line surface for [Weavatrix SEO](https://github.com/Weavatrix/weavatrix-seo). The engine stays in that repository. This binary is `weavatrix-seo`. `weavatrix-seo mcp` launches the [MCP host](https://github.com/Weavatrix/weavatrix-seo-mcp).
+Command-line surface for [Weavatrix SEO](https://github.com/Weavatrix/weavatrix-seo). Binary: **`weavatrix-seo`**.
+
+MCP is the **same binary**: `weavatrix-seo mcp`. There is no separate agent product — see [weavatrix-seo-mcp](https://github.com/Weavatrix/weavatrix-seo-mcp) only if you want that crate/git install.
 
 ```bash
 cargo install weavatrix-seo-cli --locked
 npm install -g weavatrix-seo
+
 weavatrix-seo audit --site https://example.com --json
+weavatrix-seo audit --site https://example.com --repo . --html report.html --ci
+weavatrix-seo compare --site https://example.com --competitor https://them.example --json
+weavatrix-seo query --site https://example.com --q "FROM urls WHERE inbound_links = 0 AND indexable = true LIMIT 20" --json
+weavatrix-seo retrieve --site https://example.com --q "licensed electrician vancouver" --json
+weavatrix-seo plan --site https://example.com --json
+weavatrix-seo mcp --allow-root .
 ```
 
-From this checkout or git:
+| Command | MCP tool | Purpose |
+|---|---|---|
+| `audit` | `seo_audit` | Findings by axis, severity, authority |
+| `inventory` | `seo_inventory` | Measured URLs and producers |
+| `opportunities` | `seo_opportunities` | Gaps to build |
+| `plan` | `seo_plan` | Architecture plan |
+| `compare` | `seo_compare` | Competitor structure |
+| `query` | `seo_query` | Bounded DSL |
+| `retrieve` | `seo_retrieve` | Candidate pages |
+| `explain` | `seo_explain` | Evidence chain |
+| `diff` | `seo_diff` | Snapshot delta |
+| `mcp` | *(15 tools)* | Agent host |
 
-```bash
-cargo install --path . --locked
-cargo install --git https://github.com/Weavatrix/weavatrix-seo-cli --locked
-```
-
-`0.6.1` is Precision & Surface Contracts: findings name a method and authority, schema features are not vocabulary validity, mixed content is subresources only, and crawl-external canonical/hreflang targets stay `UNMEASURED`.
-
-Same license and evidence rules as the engine: MIT, read-only, missing evidence is unmeasured.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Full examples and agent configs: [weavatrix-seo README](https://github.com/Weavatrix/weavatrix-seo). MIT.
