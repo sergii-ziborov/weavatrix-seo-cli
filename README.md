@@ -1,5 +1,7 @@
 # Weavatrix SEO CLI
 
+<img src="https://weavatrix.com/assets/weavatrix-mark.png" alt="Weavatrix" width="64" height="64">
+
 [![crates.io](https://img.shields.io/crates/v/weavatrix-seo-cli.svg)](https://crates.io/crates/weavatrix-seo-cli)
 [![npm](https://img.shields.io/npm/v/weavatrix-seo.svg)](https://www.npmjs.com/package/weavatrix-seo)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
